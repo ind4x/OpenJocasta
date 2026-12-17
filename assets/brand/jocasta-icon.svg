@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="OpenJocasta">
+  <title>OpenJocasta</title>
+  <defs>
+    <radialGradient id="zb-bg" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#2b1238"/>
+      <stop offset="0.55" stop-color="#0d0614"/>
+      <stop offset="1" stop-color="#07030c"/>
+    </radialGradient>
+    <clipPath id="zb-sq"><rect width="1024" height="1024" rx="232"/></clipPath>
+    <radialGradient id="zb-core" cx="38%" cy="33%" r="72%">
+      <stop offset="0" stop-color="#fff6f8"/>
+      <stop offset="0.16" stop-color="#f9c1ce"/>
+      <stop offset="0.44" stop-color="#f37f94"/>
+      <stop offset="0.78" stop-color="#9a72aa"/>
+      <stop offset="1" stop-color="#59256a"/>
+    </radialGradient>
+    <radialGradient id="zb-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0.55" stop-color="#f37f94" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f37f94" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="zb-rim" cx="42%" cy="38%" r="62%">
+      <stop offset="0.72" stop-color="#2a0f35" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a0f35" stop-opacity="0.55"/>
+    </radialGradient>
+    <filter id="zb-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="zb-glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    </defs>
+  <g clip-path="url(#zb-sq)">
+    <rect width="1024" height="1024" fill="url(#zb-bg)"/>
+    <g transform="translate(92 92) scale(0.8203125)">
+  <circle cx="512" cy="512" r="490" fill="url(#zb-halo)"/>
+  <circle cx="512" cy="512" r="430" fill="none" stroke="#f37f94" stroke-opacity="0.5" stroke-width="7"/>
+  <circle cx="512" cy="512" r="372" fill="none" stroke="#f9c1ce" stroke-opacity="0.38" stroke-width="5" stroke-dasharray="12 26"/>
+  <g transform="translate(512 512) rotate(-20)">
+    <path d="M -410 0 A 410 112 0 0 1 410 0" fill="none" stroke="#f9c1ce" stroke-opacity="0.32" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <circle cx="512" cy="512" r="292" fill="url(#zb-core)"/>
+  <circle cx="512" cy="512" r="292" fill="url(#zb-rim)"/>
+  <ellipse cx="430" cy="398" rx="78" ry="48" fill="#ffffff" fill-opacity="0.55" filter="url(#zb-soft)" transform="rotate(-28 430 398)"/>
+  <g transform="translate(512 512) rotate(-20)">
+    <path d="M -410 0 A 410 112 0 0 0 410 0" fill="none" stroke="#fdf2f6" stroke-opacity="0.9" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="205" cy="97" r="26" fill="#fff6f8" filter="url(#zb-glow)"/>
+  </g>
+    </g>
+  </g>
+  <rect x="3" y="3" width="1018" height="1018" rx="229" fill="none" stroke="#f37f94" stroke-opacity="0.22" stroke-width="6"/>
+</svg>

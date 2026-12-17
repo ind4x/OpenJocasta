@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {# HUD display face (frontend/src/index.css --font-display), headings and wordmark only #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+  <meta name="theme-color" content="#0d0614">
+  <meta name="color-scheme" content="dark">
+  {%- set og_title = (page.title ~ " - " ~ config.site_name) if page and page.title and not page.is_homepage else config.site_name %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ (page.meta and page.meta.description) or config.site_description }}">
+  <meta property="og:url" content="{{ page.canonical_url if page else config.site_url }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/jocasta-social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ config.site_url }}assets/jocasta-social.png">
+  {% if config.extra.algolia and config.extra.algolia.app_id and config.extra.algolia.api_key and config.extra.algolia.index_name %}
+  <script>
+    window.__DOCSEARCH_CONFIG__ = {
+      appId: "{{ config.extra.algolia.app_id }}",
+      apiKey: "{{ config.extra.algolia.api_key }}",
+      indexName: "{{ config.extra.algolia.index_name }}"
+    };
+  </script>
+  {% endif %}
+  {% if config.extra.version and config.extra.version.default %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var header = document.querySelector(".md-header__inner");
+      if (!header || header.querySelector(".md-version-badge")) return;
+      var badge = document.createElement("a");
+      badge.className = "md-version-badge";
+      badge.textContent = "{{ config.extra.version.default }}";
+      badge.href = "{{ config.repo_url }}/releases";
+      badge.rel = "noopener";
+      var source = header.querySelector(".md-header__source");
+      if (source) {
+        header.insertBefore(badge, source);
+      } else {
+        header.appendChild(badge);
+      }
+    });
+  </script>
+  {% endif %}
+{% endblock %}
