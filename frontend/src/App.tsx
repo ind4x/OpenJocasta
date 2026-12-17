@@ -193,8 +193,11 @@ export default function App() {
     <>
       <UpdateChecker />
       <Routes>
+        {/* Full-screen Jocasta HUD is the default landing route. */}
+        <Route index element={<JocastaPage />} />
+        <Route path="jocasta" element={<JocastaPage />} />
         <Route element={<Layout />}>
-          <Route index element={<ChatPage />} />
+          <Route path="chat" element={<ChatPage />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="get-started" element={<GetStartedPage />} />
@@ -202,8 +205,6 @@ export default function App() {
           <Route path="agents" element={<AgentsPage />} />
           <Route path="logs" element={<LogsPage />} />
         </Route>
-        {/* Full-screen, outside the sidebar layout. */}
-        <Route path="jocasta" element={<JocastaPage />} />
       </Routes>
       <Toaster position="bottom-right" />
       {commandPaletteOpen && <CommandPalette />}

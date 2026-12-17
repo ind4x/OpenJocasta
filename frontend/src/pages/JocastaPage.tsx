@@ -1203,7 +1203,7 @@ export function JocastaPage() {
         else if (actions) setActions(null);
         else {
           shutdown();
-          navigate('/');
+          navigate('/chat');
         }
       }
     };
@@ -1448,7 +1448,7 @@ export function JocastaPage() {
             className="jv-icon"
             onClick={() => {
               shutdown();
-              navigate('/');
+              navigate('/chat');
             }}
             aria-label="Exit voice mode (Esc)"
           >
