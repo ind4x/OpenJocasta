@@ -29,13 +29,13 @@ type Look = 'orb' | 'humanoid';
 type Line = { role: 'user' | 'jocasta' | 'system'; text: string; meta?: string };
 
 const ACCENTS = {
-  jocasta: { label: 'Eosine Pink', c: '#f37f94' },
-  spinel: { label: 'Spinel Red', c: '#f27291' },
-  hermosa: { label: 'Hermosa Pink', c: '#f9c1ce' },
-  corinthian: { label: 'Corinthian Pink', c: '#f8b6ba' },
-  mauve: { label: 'Light Mauve', c: '#9a72aa' },
-  laelia: { label: 'Laelia Pink', c: '#ca92a8' },
-  grenadine: { label: 'Grenadine Pink', c: '#f48067' },
+  jocasta: { label: 'Calamine Blue', c: '#78cdd0' },
+  salvia: { label: 'Salvia Blue', c: '#97acc8' },
+  pyrite: { label: 'Pyrite Yellow', c: '#cab356' },
+  benzol: { label: 'Benzol Green', c: '#00978d' },
+  turquoise: { label: 'Turquoise Green', c: '#b5decc' },
+  golden: { label: 'Golden Yellow', c: '#f3a257' },
+  eosine: { label: 'Eosine Pink', c: '#f37f94' },
 } as const;
 type Accent = keyof typeof ACCENTS;
 
@@ -130,9 +130,9 @@ async function isOwnerVoice(ring: Ring, from: number, to: number): Promise<boole
 function loadSettings(): Settings {
   try {
     const saved = JSON.parse(localStorage.getItem('jocasta.settings') || '{}');
-    // Migrate legacy settings onto OpenJocasta's Sanzo Wada #134 Eosine Pink theme once.
-    if (saved.jocasta !== 2 || !(saved.accent in ACCENTS)) {
-      Object.assign(saved, { jocasta: 2, engine: 'jocasta', accent: 'jocasta' });
+    // Migrate legacy settings onto OpenJocasta's Sanzo Wada #255 Calamine Blue theme once.
+    if (saved.jocasta !== 3 || !(saved.accent in ACCENTS)) {
+      Object.assign(saved, { jocasta: 3, engine: 'jocasta', accent: 'jocasta' });
     }
     if (saved.lang !== 'en-US' && saved.lang !== 'fr-FR') saved.lang = 'en-US';
     // An older build saved the humanoid as an orb style; it is a separate look now.
@@ -2059,23 +2059,23 @@ function Meter({ label, pct, value, spark, mini, warn = 'high' }: { label: strin
 
 const CSS = `
 .jv{
-  --bg:#0d0614;
-  --bg-deep:#07030c;
-  --sec:#9a72aa;
-  --plum:#59256a;
-  --panel:rgba(24,11,36,.52);
-  --panel-strong:rgba(20,9,30,.78);
+  --bg:#0b0f13;
+  --bg-deep:#06090c;
+  --sec:#cab356;
+  --plum:#111314;
+  --panel:rgba(17,22,27,.62);
+  --panel-strong:rgba(14,18,22,.86);
   --line:color-mix(in srgb,var(--acc) 24%,rgba(255,255,255,.08));
   --line-hi:color-mix(in srgb,var(--acc) 55%,rgba(255,255,255,.2));
-  --text:#fdf2f6;
-  --muted:#c7afc2;
-  --shadow:0 20px 50px rgba(4,1,10,.62),0 4px 16px rgba(4,1,10,.4),inset 0 1px 0 rgba(255,224,234,.14);
+  --text:#eef6f7;
+  --muted:#a3b7bc;
+  --shadow:0 20px 50px rgba(2,6,10,.65),0 4px 16px rgba(2,6,10,.45),inset 0 1px 0 rgba(216,244,245,.12);
   position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;color:var(--text);
   background:
-    radial-gradient(60% 48% at 50% 44%,color-mix(in srgb,var(--acc) 20%,transparent) 0%,transparent 70%),
-    radial-gradient(45% 40% at 16% 14%,rgba(154,114,170,.22) 0%,transparent 70%),
-    radial-gradient(50% 45% at 86% 82%,rgba(89,37,106,.28) 0%,transparent 72%),
-    linear-gradient(180deg,#11081b 0%,var(--bg) 52%,var(--bg-deep) 100%);
+    radial-gradient(60% 48% at 50% 44%,color-mix(in srgb,var(--acc) 18%,transparent) 0%,transparent 70%),
+    radial-gradient(45% 40% at 16% 14%,rgba(202,179,86,.13) 0%,transparent 70%),
+    radial-gradient(50% 45% at 86% 82%,rgba(120,205,208,.12) 0%,transparent 72%),
+    linear-gradient(180deg,#111314 0%,var(--bg) 52%,var(--bg-deep) 100%);
   font:15px/1.55 "Inter","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
@@ -2324,7 +2324,7 @@ const CSS = `
 .jv-mic:active{transform:scale(.94)}
 .jv-mic.on{background:linear-gradient(135deg,var(--acc),var(--sec));color:#16081d;border-color:transparent;box-shadow:0 0 22px color-mix(in srgb,var(--acc) 60%,transparent)}
 .jv-scrim{position:fixed;inset:0;background:rgba(6,2,12,.58);backdrop-filter:blur(6px);display:flex;justify-content:flex-end;z-index:10;animation:jv-fade .2s ease-out}
-.jv-drawer{width:min(390px,100%);height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:22px 24px;background:linear-gradient(180deg,#160b24 0%,#0e0617 100%);border-left:1px solid var(--line);box-shadow:-16px 0 48px rgba(0,0,0,.55);animation:jv-slide .25s ease-out}
+.jv-drawer{width:min(390px,100%);height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:22px 24px;background:linear-gradient(180deg,#11161b 0%,#090c10 100%);border-left:1px solid var(--line);box-shadow:-16px 0 48px rgba(0,0,0,.55);animation:jv-slide .25s ease-out}
 .jv-drawer-head{display:flex;justify-content:space-between;align-items:center}
 .jv-actions{width:min(520px,100%)}
 .jv-actions ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}

@@ -1,46 +1,45 @@
 /* OpenJocasta docs theme.
  *
  * Carries the HUD's visual language (frontend/src/pages/JocastaPage.tsx:
- * Sanzo Wada #134 Eosine Pink glassmorphic console) into MkDocs Material.
- * Dark-only by design. Tokens below mirror the HUD's :root variables; keep
- * them in sync rather than inventing new colors here.
+ * Sanzo Wada #255 Calamine Blue + Pyrite Yellow glassmorphic console) into
+ * MkDocs Material. Dark-only by design.
  */
 
 /* ── Tokens ──────────────────────────────────────────────────────────── */
 :root {
-  --zb-acc: #f37f94;        /* Eosine Pink */
-  --zb-sec: #9a72aa;        /* Light Mauve */
-  --zb-plum: #59256a;
-  --zb-hermosa: #f9c1ce;    /* Hermosa Pink */
-  --zb-grenadine: #f48067;
-  --zb-amber: #f3a257;
+  --zb-acc: #78cdd0;        /* Calamine Blue */
+  --zb-sec: #cab356;        /* Pyrite Yellow */
+  --zb-plum: #111314;       /* Black */
+  --zb-hermosa: #d8f4f5;    /* Ice highlight */
+  --zb-grenadine: #bb7125;  /* Raw Sienna */
+  --zb-amber: #cab356;      /* Pyrite Yellow */
   --zb-green: #8be8b5;
-  --zb-red: #ff5c7c;
-  --zb-bg: #0d0614;
-  --zb-bg-deep: #07030c;
-  --zb-panel: rgba(24, 11, 36, 0.52);
-  --zb-panel-strong: rgba(20, 9, 30, 0.82);
-  --zb-text: #fdf2f6;
-  --zb-muted: #c7afc2;
-  --zb-faint: #9c879a;
+  --zb-red: #eb5324;
+  --zb-bg: #0b0f13;
+  --zb-bg-deep: #06090c;
+  --zb-panel: rgba(17, 22, 27, 0.62);
+  --zb-panel-strong: rgba(14, 18, 22, 0.86);
+  --zb-text: #eef6f7;
+  --zb-muted: #a3b7bc;
+  --zb-faint: #73888e;
   --zb-line: color-mix(in srgb, var(--zb-acc) 22%, rgba(255, 255, 255, 0.07));
   --zb-line-hi: color-mix(in srgb, var(--zb-acc) 55%, rgba(255, 255, 255, 0.2));
-  --zb-shadow: 0 20px 50px rgba(4, 1, 10, 0.55), 0 4px 16px rgba(4, 1, 10, 0.35),
-    inset 0 1px 0 rgba(255, 224, 234, 0.1);
+  --zb-shadow: 0 20px 50px rgba(2, 6, 10, 0.58), 0 4px 16px rgba(2, 6, 10, 0.38),
+    inset 0 1px 0 rgba(216, 244, 245, 0.1);
   --zb-display: "Chakra Petch", "Inter", system-ui, sans-serif;
   --zb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* Material reads these. Only one scheme exists: slate. */
 [data-md-color-scheme="slate"] {
-  --md-hue: 300;
+  --md-hue: 185;
   --md-default-bg-color: var(--zb-bg);
   --md-default-fg-color: var(--zb-text);
   --md-default-fg-color--light: var(--zb-muted);
   --md-default-fg-color--lighter: color-mix(in srgb, var(--zb-muted) 55%, transparent);
   --md-default-fg-color--lightest: color-mix(in srgb, var(--zb-muted) 14%, transparent);
   --md-primary-fg-color: var(--zb-bg);
-  --md-primary-fg-color--light: #160b24;
+  --md-primary-fg-color--light: #131920;
   --md-primary-fg-color--dark: var(--zb-bg-deep);
   --md-primary-bg-color: var(--zb-text);
   --md-primary-bg-color--light: var(--zb-muted);
@@ -90,8 +89,8 @@ html { background: var(--zb-bg-deep); }
 
 body {
   background:
-    radial-gradient(45% 40% at 14% 8%, rgba(154, 114, 170, 0.2) 0%, transparent 70%),
-    radial-gradient(50% 45% at 88% 92%, rgba(89, 37, 106, 0.26) 0%, transparent 72%),
+    radial-gradient(45% 40% at 14% 8%, rgba(202, 179, 86, 0.12) 0%, transparent 70%),
+    radial-gradient(50% 45% at 88% 92%, rgba(120, 205, 208, 0.14) 0%, transparent 72%),
     linear-gradient(180deg, #11081b 0%, var(--zb-bg) 50%, var(--zb-bg-deep) 100%);
   background-attachment: fixed;
   caret-color: var(--zb-acc);
@@ -143,7 +142,7 @@ body::before {
 /* ── Header and tabs: the HUD's top glass bar ────────────────────────── */
 .md-header,
 .md-tabs {
-  background: rgba(13, 6, 20, 0.66);
+  background: rgba(11, 15, 19, 0.72);
   -webkit-backdrop-filter: blur(20px) saturate(1.45);
   backdrop-filter: blur(20px) saturate(1.45);
   color: var(--zb-text);
@@ -684,7 +683,7 @@ body::before {
   padding: 0.45em 1em;
   border: 1px solid var(--zb-line);
   border-radius: 999px;
-  background: rgba(13, 6, 20, 0.72);
+  background: rgba(11, 15, 19, 0.78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   font-family: var(--md-code-font-family);
@@ -714,7 +713,7 @@ body::before {
   padding: 0.4rem 0;
   border: 1px solid var(--zb-line);
   border-radius: 16px;
-  background: linear-gradient(155deg, color-mix(in srgb, var(--zb-acc) 7%, transparent), rgba(154, 114, 170, 0.03) 48%, transparent),
+  background: linear-gradient(155deg, color-mix(in srgb, var(--zb-acc) 7%, transparent), rgba(202, 179, 86, 0.03) 48%, transparent),
     var(--zb-panel);
   -webkit-backdrop-filter: blur(22px) saturate(1.45);
   backdrop-filter: blur(22px) saturate(1.45);

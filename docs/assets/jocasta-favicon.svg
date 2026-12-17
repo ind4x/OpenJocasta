@@ -3,10 +3,10 @@
   <defs>
     <radialGradient id="zb-core" cx="38%" cy="33%" r="72%">
       <stop offset="0" stop-color="#fff6f8"/>
-      <stop offset="0.2" stop-color="#f9c1ce"/>
-      <stop offset="0.48" stop-color="#f37f94"/>
-      <stop offset="0.82" stop-color="#9a72aa"/>
-      <stop offset="1" stop-color="#59256a"/>
+      <stop offset="0.2" stop-color="#d8f4f5"/>
+      <stop offset="0.48" stop-color="#78cdd0"/>
+      <stop offset="0.82" stop-color="#cab356"/>
+      <stop offset="1" stop-color="#111314"/>
     </radialGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#140920"/>
