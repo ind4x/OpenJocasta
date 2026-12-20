@@ -1,6 +1,6 @@
 # Failure-mode regression catalog
 
-Every error-handling case from the [design doc §8](../../../docs/superpowers/specs/2026-05-03-cli-cold-start-refresh-design.md) is documented here, with:
+Every error-handling case from the CLI cold-start refresh design spec (§8) is documented here, with:
 
 - The trigger conditions
 - The expected user-visible behavior
